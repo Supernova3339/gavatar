@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gavatar - Vanilla Example</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      min-height: 100vh;
+      color: #fff;
+      padding: 2rem;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 2rem;
+    }
+
+    .search-box {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    input::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    button {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      background: #7dff00;
+      color: #000;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.1s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .player-card {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 2rem;
+      display: none;
+    }
+
+    .player-card.visible {
+      display: block;
+    }
+
+    .player-header {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .player-avatar {
+      width: 100px;
+      height: 100px;
+    }
+
+    .player-info h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .player-stats {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    .icons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 1rem;
+    }
+
+    .icon-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .icon-item canvas {
+      width: 80px;
+      height: 80px;
+    }
+
+    .icon-item span {
+      font-size: 0.8rem;
+      opacity: 0.7;
+      text-transform: capitalize;
+    }
+
+    .error {
+      background: rgba(255, 0, 0, 0.2);
+      color: #ff6b6b;
+      padding: 1rem;
+      border-radius: 8px;
+      text-align: center;
+      display: none;
+    }
+
+    .error.visible {
+      display: block;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 2rem;
+      display: none;
+    }
+
+    .loading.visible {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Gavatar Demo</h1>
+
+    <div class="search-box">
+      <input type="text" id="username" placeholder="Enter GD username..." value="RobTop">
+      <button id="search">Search</button>
+    </div>
+
+    <div class="error" id="error"></div>
+    <div class="loading" id="loading">Loading...</div>
+
+    <div class="player-card" id="playerCard">
+      <div class="player-header">
+        <div class="player-avatar" id="mainAvatar"></div>
+        <div class="player-info">
+          <h2 id="playerName"></h2>
+          <div class="player-stats">
+            <span id="stars"></span>
+            <span id="demons"></span>
+            <span id="cp"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="icons-grid" id="iconsGrid"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/pixi.js@7/dist/pixi.min.js"></script>
+  <script type="module">
+    import { GDClient, IconRenderer } from 'gavatar';
+
+    const client = new GDClient();
+    const renderer = new IconRenderer(PIXI, {
+      assetsPath: '/assets',
+      defaultSize: 200
+    });
+
+    const forms = ['cube', 'ship', 'ball', 'ufo', 'wave', 'robot', 'spider', 'swing', 'jetpack'];
+
+    async function searchPlayer() {
+      const username = document.getElementById('username').value.trim();
+      if (!username) return;
+
+      const btn = document.getElementById('search');
+      const card = document.getElementById('playerCard');
+      const error = document.getElementById('error');
+      const loading = document.getElementById('loading');
+
+      btn.disabled = true;
+      card.classList.remove('visible');
+      error.classList.remove('visible');
+      loading.classList.add('visible');
+
+      try {
+        const player = await client.getPlayer(username);
+
+        // Update player info
+        document.getElementById('playerName').textContent = player.username;
+        document.getElementById('stars').textContent = `⭐ ${player.stars.toLocaleString()}`;
+        document.getElementById('demons').textContent = `👿 ${player.demons}`;
+        document.getElementById('cp').textContent = `💎 ${player.cp} CP`;
+
+        // Render main avatar
+        const mainCanvas = await renderer.render({
+          form: player.getDisplayIconForm(),
+          iconID: player.getIcon(player.getDisplayIconForm()),
+          col1: player.col1,
+          col2: player.col2,
+          glowColor: player.col3 || undefined,
+          glow: player.glow,
+          size: 200
+        });
+
+        const mainAvatar = document.getElementById('mainAvatar');
+        mainAvatar.innerHTML = '';
+        mainAvatar.appendChild(mainCanvas);
+
+        // Render all icons
+        const grid = document.getElementById('iconsGrid');
+        grid.innerHTML = '';
+
+        const renderData = player.getRenderData();
+
+        for (const form of forms) {
+          const canvas = await renderer.render({
+            form,
+            iconID: renderData[form] || 1,
+            col1: renderData.col1,
+            col2: renderData.col2,
+            glowColor: renderData.glowColor,
+            glow: renderData.glow,
+            size: 160
+          });
+
+          const item = document.createElement('div');
+          item.className = 'icon-item';
+          item.appendChild(canvas);
+
+          const label = document.createElement('span');
+          label.textContent = form;
+          item.appendChild(label);
+
+          grid.appendChild(item);
+        }
+
+        card.classList.add('visible');
+
+      } catch (err) {
+        error.textContent = err.message || 'Player not found';
+        error.classList.add('visible');
+      } finally {
+        btn.disabled = false;
+        loading.classList.remove('visible');
+      }
+    }
+
+    document.getElementById('search').addEventListener('click', searchPlayer);
+    document.getElementById('username').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') searchPlayer();
+    });
+  </script>
+</body>
+</html>

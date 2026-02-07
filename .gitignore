@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+
+# Build output
+# dist/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Test coverage
+coverage/
+
+# Temporary files
+*.tmp
+*.temp
+
+# Generated docs
+docs-out/
+docs-md/
+
+# CI/CD
+.claude
+.gitstreak
+.changerawr
+
+# Project exclude paths
+/src/renderer/index.js
+
+# exclude null
+# a plugin I have keeps adding this and I DONT KNOW WHICH IT HAS BEEN HOURS PLEASE HELP
+nul

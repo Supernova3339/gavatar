@@ -1,0 +1,55 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "entryPoints": [
+    "./src/index.ts",
+    "./src/client.ts",
+    "./src/renderer/index.ts",
+    "./src/colors/index.ts",
+    "./src/utils/index.ts"
+  ],
+  "entryPointStrategy": "expand",
+  "out": "./docs-out",
+  "name": "Gavatar - Geometry Dash Avatar Provider",
+  "readme": "./docs/pages/api-intro.md",
+  "excludePrivate": true,
+  "excludeProtected": false,
+  "includeVersion": true,
+  "categorizeByGroup": true,
+  "categoryOrder": [
+    "Avatar Provider",
+    "Rendering",
+    "Colors",
+    "Utilities",
+    "*"
+  ],
+  "projectDocuments": [
+    "./docs/guides/getting-started.md",
+    "./docs/guides/player-profiles.md",
+    "./docs/guides/batch-rendering.md",
+    "./docs/guides/colors.md",
+    "./docs/examples/vanilla.md",
+    "./docs/examples/react.md"
+  ],
+  "navigation": {
+    "includeGroups": true
+  },
+  "navigationLinks": {
+    "Colors": "color-palette.html",
+    "GitHub": "https://github.com/Supernova3339/gavatar"
+  },
+  "hideGenerator": true,
+  "searchInComments": true,
+  "plugin": [
+    "typedoc-plugin-llms-txt",
+    "typedoc-rhineai-theme",
+    "@shipgirl/typedoc-plugin-versions",
+    "./plugins/typedoc-version-badge/index.js",
+    "./plugins/typedoc-color-palette/index.js"
+  ],
+  "theme": "typedoc-rhineai-theme",
+  "versions": {
+    "stable": "auto",
+    "dev": "auto",
+    "makeRelativeLinks": true
+  }
+}

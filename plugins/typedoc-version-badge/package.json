@@ -1,0 +1,7 @@
+{
+  "name": "typedoc-version-badge",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "index.js",
+  "keywords": ["typedocplugin"]
+}

@@ -1,0 +1,122 @@
+{
+  "name": "gavatar",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Geometry Dash avatar provider - fetch player profiles, render icons, and generate avatars",
+  "main": "dist/index.cjs",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./client": {
+      "import": {
+        "types": "./dist/client.d.ts",
+        "default": "./dist/client.js"
+      },
+      "require": {
+        "types": "./dist/client.d.cts",
+        "default": "./dist/client.cjs"
+      }
+    },
+    "./renderer": {
+      "import": {
+        "types": "./dist/renderer/index.d.ts",
+        "default": "./dist/renderer/index.js"
+      },
+      "require": {
+        "types": "./dist/renderer/index.d.cts",
+        "default": "./dist/renderer/index.cjs"
+      }
+    },
+    "./colors": {
+      "import": {
+        "types": "./dist/colors/index.d.ts",
+        "default": "./dist/colors/index.js"
+      },
+      "require": {
+        "types": "./dist/colors/index.d.cts",
+        "default": "./dist/colors/index.cjs"
+      }
+    },
+    "./utils": {
+      "import": {
+        "types": "./dist/utils.d.ts",
+        "default": "./dist/utils.js"
+      },
+      "require": {
+        "types": "./dist/utils.d.cts",
+        "default": "./dist/utils.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "assets"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "build:watch": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "docs": "typedoc",
+    "docs:markdown": "typedoc --plugin typedoc-plugin-markdown --out docs-md --theme markdown",
+    "docs:watch": "typedoc --watch",
+    "generate:gamesheet": "npx tsx scripts/generateGameSheet.ts",
+    "extract:sprites": "npx tsx scripts/extractSprites.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "geometry-dash",
+    "gd",
+    "icons",
+    "avatar",
+    "renderer",
+    "pixi",
+    "game",
+    "profile",
+    "player",
+    "avatar-provider"
+  ],
+  "author": "Supernova3339 <supernova@superdev.one>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/supernova3339/gavatar"
+  },
+  "peerDependencies": {
+    "pixi.js": "^7.0.0 || ^8.0.0"
+  },
+  "peerDependenciesMeta": {
+    "pixi.js": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@shipgirl/typedoc-plugin-versions": "^0.3.2",
+    "@types/node": "^20.0.0",
+    "@vitest/coverage-v8": "^4.0.0",
+    "sharp": "^0.34.0",
+    "tsup": "^8.0.0",
+    "tsx": "^4.0.0",
+    "typedoc": "^0.28.16",
+    "typedoc-plugin-llms-txt": "^0.1.2",
+    "typedoc-plugin-markdown": "^4.0.0",
+    "typedoc-rhineai-theme": "^1.2.0",
+    "typescript": "^5.3.0",
+    "vitest": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
