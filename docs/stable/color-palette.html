@@ -1,0 +1,2482 @@
+<!DOCTYPE html>
+<html class="default" lang="en" data-base="./">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Color Palette | Gavatar</title>
+<link rel="stylesheet" href="assets/style.css"/>
+<link rel="stylesheet" href="assets/highlight.css"/>
+<script defer src="assets/main.js"></script>
+<script async src="assets/icons.js" id="tsd-icons-script"></script>
+<script async src="assets/search.js" id="tsd-search-script"></script>
+<script async src="assets/navigation.js" id="tsd-nav-script"></script>
+
+<style>
+  .cp-container { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+
+  .cp-hero { text-align: center; padding: 2rem 0 1rem; }
+  .cp-hero h1 { font-size: 1.8rem; margin: 0 0 0.4rem; }
+  .cp-hero p { opacity: 0.6; margin: 0; font-size: 0.95rem; }
+
+  .cp-toolbar {
+    display: flex; align-items: center; gap: 0.75rem;
+    margin: 1.5rem 0; flex-wrap: wrap; justify-content: center;
+  }
+  .cp-search {
+    flex: 1; min-width: 200px; max-width: 360px;
+    padding: 0.55rem 0.9rem;
+    border: 1px solid rgba(128,128,128,0.25);
+    border-radius: 8px;
+    background: var(--color-background); color: var(--color-text);
+    font-size: 0.9rem; outline: none; transition: border-color 0.15s;
+  }
+  .cp-search:focus { border-color: var(--color-accent, #7dff00); }
+  .cp-search::placeholder { opacity: 0.4; }
+  .cp-stats { font-size: 0.8rem; opacity: 0.5; white-space: nowrap; }
+
+  .cp-group { margin-bottom: 1.5rem; }
+  .cp-group-header {
+    display: flex; align-items: baseline; gap: 0.75rem;
+    margin-bottom: 0.75rem; padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(128,128,128,0.15);
+  }
+  .cp-group-title { margin: 0; font-size: 1rem; font-weight: 700; }
+  .cp-group-desc { font-size: 0.8rem; opacity: 0.45; }
+  .cp-group.cp-group-hidden { display: none; }
+
+  .cp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+    gap: 0.5rem;
+  }
+
+  .cp-swatch {
+    position: relative; display: flex; flex-direction: column;
+    justify-content: space-between;
+    background: var(--swatch-bg); color: var(--swatch-text);
+    border-radius: 8px; padding: 0.65rem 0.7rem; min-height: 85px;
+    transition: transform 0.12s, box-shadow 0.12s;
+    border: 1px solid rgba(128,128,128,0.1); cursor: pointer;
+  }
+  .cp-swatch:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+    z-index: 1;
+  }
+  .cp-swatch.cp-hidden { display: none; }
+
+  .cp-swatch-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .cp-swatch-name { font-weight: 700; font-size: 0.85rem; line-height: 1.2; }
+  .cp-swatch-index { font-size: 0.7rem; opacity: 0.5; font-variant-numeric: tabular-nums; }
+
+  .cp-swatch-bottom { display: flex; justify-content: space-between; align-items: flex-end; margin-top: auto; }
+  .cp-swatch-hex {
+    font-family: ui-monospace, 'Cascadia Code', 'Fira Code', monospace;
+    font-size: 0.75rem; opacity: 0.7;
+  }
+
+  .cp-swatch-actions { display: flex; gap: 0.25rem; }
+  .cp-copy-btn {
+    padding: 0.2rem 0.4rem;
+    border: 1px solid var(--swatch-btn-border);
+    border-radius: 3px;
+    background: var(--swatch-btn-bg);
+    color: inherit;
+    font-size: 0.6rem; font-weight: 700; cursor: pointer;
+    opacity: 0; transition: opacity 0.12s;
+    text-transform: uppercase; letter-spacing: 0.03em;
+    font-family: ui-monospace, 'Cascadia Code', monospace;
+    line-height: 1.4;
+  }
+  .cp-swatch:hover .cp-copy-btn { opacity: 0.7; }
+  .cp-copy-btn:hover { opacity: 1 !important; }
+
+  .cp-toast {
+    position: absolute; top: 0.4rem; right: 0.5rem;
+    padding: 0.2rem 0.5rem; border-radius: 4px;
+    background: rgba(0,0,0,0.75); color: #fff;
+    font-size: 0.7rem; font-weight: 600;
+    opacity: 0; transform: translateY(-3px);
+    transition: opacity 0.15s, transform 0.15s;
+    pointer-events: none;
+  }
+  .cp-toast.cp-show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+<script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script>
+
+<header class="tsd-page-toolbar">
+  <div class="tsd-toolbar-contents container">
+    <a href="index.html" class="title">Gavatar - Geometry Dash Avatar Provider</a>
+    <div id="tsd-toolbar-links">
+      <a href="color-palette.html">Colors</a>
+      <a href="https://github.com/Supernova3339/gavatar">GitHub</a>
+    </div>
+    <button id="tsd-search-trigger" class="tsd-widget" aria-label="Search">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-search"></use></svg>
+    </button>
+    <dialog id="tsd-search" aria-label="Search">
+      <input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="Search the docs" maxLength="100"/>
+      <ul role="listbox" id="tsd-search-results"></ul>
+      <div id="tsd-search-status" aria-live="polite" aria-atomic="true"><div>Preparing search index...</div></div>
+    </dialog>
+  </div>
+</header>
+
+<div class="container container-main">
+<div class="col-content">
+<div class="cp-container">
+  <div class="cp-hero">
+    <h1>GD Color Palette</h1>
+    <p>All 107 Geometry Dash colors. Click a swatch to view its API docs, or use the buttons to copy values.</p>
+  </div>
+
+  <div class="cp-toolbar">
+    <input type="text" class="cp-search" id="cpSearch" placeholder="Search by name, hex, or index..." autocomplete="off" spellcheck="false" />
+    <span class="cp-stats" id="cpStats">107 colors</span>
+  </div>
+
+  <div id="cpPalette">
+    
+      <div class="cp-group">
+        <div class="cp-group-header">
+          <h3 class="cp-group-title">Bright primary colors</h3>
+          <span class="cp-group-desc">12 colors</span>
+        </div>
+        <div class="cp-grid">
+
+          <div class="cp-swatch" data-href="variables/colors.lime.html"
+             style="--swatch-bg:#7dff00;--swatch-text:rgba(0,0,0,0.85);--swatch-btn-bg:rgba(0,0,0,0.08);--swatch-btn-border:rgba(0,0,0,0.15)"
+             data-name="lime" data-hex="#7dff00" data-index="0"
+             data-rgb="rgb(125, 255, 0)"
+             data-import="import { lime } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">lime</span>
+              <span class="cp-swatch-index">#0</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#7dff00</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.green.html"
+             style="--swatch-bg:#00ff00;--swatch-text:rgba(0,0,0,0.85);--swatch-btn-bg:rgba(0,0,0,0.08);--swatch-btn-border:rgba(0,0,0,0.15)"
+             data-name="green" data-hex="#00ff00" data-index="1"
+             data-rgb="rgb(0, 255, 0)"
+             data-import="import { green } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">green</span>
+              <span class="cp-swatch-index">#1</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#00ff00</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.seafoam.html"
+             style="--swatch-bg:#00ff7d;--swatch-text:rgba(0,0,0,0.85);--swatch-btn-bg:rgba(0,0,0,0.08);--swatch-btn-border:rgba(0,0,0,0.15)"
+             data-name="seafoam" data-hex="#00ff7d" data-index="2"
+             data-rgb="rgb(0, 255, 125)"
+             data-import="import { seafoam } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">seafoam</span>
+              <span class="cp-swatch-index">#2</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#00ff7d</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.cyan.html"
+             style="--swatch-bg:#00ffff;--swatch-text:rgba(0,0,0,0.85);--swatch-btn-bg:rgba(0,0,0,0.08);--swatch-btn-border:rgba(0,0,0,0.15)"
+             data-name="cyan" data-hex="#00ffff" data-index="3"
+             data-rgb="rgb(0, 255, 255)"
+             data-import="import { cyan } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">cyan</span>
+              <span class="cp-swatch-index">#3</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#00ffff</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.skyBlue.html"
+             style="--swatch-bg:#007dff;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="skyBlue" data-hex="#007dff" data-index="4"
+             data-rgb="rgb(0, 125, 255)"
+             data-import="import { skyBlue } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">skyBlue</span>
+              <span class="cp-swatch-index">#4</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#007dff</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.blue.html"
+             style="--swatch-bg:#0000ff;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="blue" data-hex="#0000ff" data-index="5"
+             data-rgb="rgb(0, 0, 255)"
+             data-import="import { blue } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">blue</span>
+              <span class="cp-swatch-index">#5</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#0000ff</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.purple.html"
+             style="--swatch-bg:#7d00ff;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="purple" data-hex="#7d00ff" data-index="6"
+             data-rgb="rgb(125, 0, 255)"
+             data-import="import { purple } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">purple</span>
+              <span class="cp-swatch-index">#6</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#7d00ff</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.magenta.html"
+             style="--swatch-bg:#ff00ff;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="magenta" data-hex="#ff00ff" data-index="7"
+             data-rgb="rgb(255, 0, 255)"
+             data-import="import { magenta } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">magenta</span>
+              <span class="cp-swatch-index">#7</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#ff00ff</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.hotPink.html"
+             style="--swatch-bg:#ff007d;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="hotPink" data-hex="#ff007d" data-index="8"
+             data-rgb="rgb(255, 0, 125)"
+             data-import="import { hotPink } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">hotPink</span>
+              <span class="cp-swatch-index">#8</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#ff007d</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.red.html"
+             style="--swatch-bg:#ff0000;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="red" data-hex="#ff0000" data-index="9"
+             data-rgb="rgb(255, 0, 0)"
+             data-import="import { red } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">red</span>
+              <span class="cp-swatch-index">#9</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#ff0000</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.orange.html"
+             style="--swatch-bg:#ff7d00;--swatch-text:rgba(0,0,0,0.85);--swatch-btn-bg:rgba(0,0,0,0.08);--swatch-btn-border:rgba(0,0,0,0.15)"
+             data-name="orange" data-hex="#ff7d00" data-index="10"
+             data-rgb="rgb(255, 125, 0)"
+             data-import="import { orange } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">orange</span>
+              <span class="cp-swatch-index">#10</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#ff7d00</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.yellow.html"
+             style="--swatch-bg:#ffff00;--swatch-text:rgba(0,0,0,0.85);--swatch-btn-bg:rgba(0,0,0,0.08);--swatch-btn-border:rgba(0,0,0,0.15)"
+             data-name="yellow" data-hex="#ffff00" data-index="11"
+             data-rgb="rgb(255, 255, 0)"
+             data-import="import { yellow } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">yellow</span>
+              <span class="cp-swatch-index">#11</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#ffff00</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="cp-group">
+        <div class="cp-group-header">
+          <h3 class="cp-group-title">Special colors</h3>
+          <span class="cp-group-desc">7 colors</span>
+        </div>
+        <div class="cp-grid">
+
+          <div class="cp-swatch" data-href="variables/colors.white.html"
+             style="--swatch-bg:#ffffff;--swatch-text:rgba(0,0,0,0.85);--swatch-btn-bg:rgba(0,0,0,0.08);--swatch-btn-border:rgba(0,0,0,0.15)"
+             data-name="white" data-hex="#ffffff" data-index="12"
+             data-rgb="rgb(255, 255, 255)"
+             data-import="import { white } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">white</span>
+              <span class="cp-swatch-index">#12</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#ffffff</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.violet.html"
+             style="--swatch-bg:#b900ff;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="violet" data-hex="#b900ff" data-index="13"
+             data-rgb="rgb(185, 0, 255)"
+             data-import="import { violet } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">violet</span>
+              <span class="cp-swatch-index">#13</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#b900ff</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.gold.html"
+             style="--swatch-bg:#ffb900;--swatch-text:rgba(0,0,0,0.85);--swatch-btn-bg:rgba(0,0,0,0.08);--swatch-btn-border:rgba(0,0,0,0.15)"
+             data-name="gold" data-hex="#ffb900" data-index="14"
+             data-rgb="rgb(255, 185, 0)"
+             data-import="import { gold } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">gold</span>
+              <span class="cp-swatch-index">#14</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#ffb900</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.black.html"
+             style="--swatch-bg:#000000;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="black" data-hex="#000000" data-index="15"
+             data-rgb="rgb(0, 0, 0)"
+             data-import="import { black } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">black</span>
+              <span class="cp-swatch-index">#15</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#000000</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.aqua.html"
+             style="--swatch-bg:#00c8ff;--swatch-text:rgba(0,0,0,0.85);--swatch-btn-bg:rgba(0,0,0,0.08);--swatch-btn-border:rgba(0,0,0,0.15)"
+             data-name="aqua" data-hex="#00c8ff" data-index="16"
+             data-rgb="rgb(0, 200, 255)"
+             data-import="import { aqua } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">aqua</span>
+              <span class="cp-swatch-index">#16</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#00c8ff</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.lightGray.html"
+             style="--swatch-bg:#afafaf;--swatch-text:rgba(0,0,0,0.85);--swatch-btn-bg:rgba(0,0,0,0.08);--swatch-btn-border:rgba(0,0,0,0.15)"
+             data-name="lightGray" data-hex="#afafaf" data-index="17"
+             data-rgb="rgb(175, 175, 175)"
+             data-import="import { lightGray } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">lightGray</span>
+              <span class="cp-swatch-index">#17</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#afafaf</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.darkGray.html"
+             style="--swatch-bg:#5a5a5a;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="darkGray" data-hex="#5a5a5a" data-index="18"
+             data-rgb="rgb(90, 90, 90)"
+             data-import="import { darkGray } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">darkGray</span>
+              <span class="cp-swatch-index">#18</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#5a5a5a</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="cp-group">
+        <div class="cp-group-header">
+          <h3 class="cp-group-title">Pastel/muted variants</h3>
+          <span class="cp-group-desc">11 colors</span>
+        </div>
+        <div class="cp-grid">
+
+          <div class="cp-swatch" data-href="variables/colors.salmon.html"
+             style="--swatch-bg:#ff7d7d;--swatch-text:rgba(0,0,0,0.85);--swatch-btn-bg:rgba(0,0,0,0.08);--swatch-btn-border:rgba(0,0,0,0.15)"
+             data-name="salmon" data-hex="#ff7d7d" data-index="19"
+             data-rgb="rgb(255, 125, 125)"
+             data-import="import { salmon } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">salmon</span>
+              <span class="cp-swatch-index">#19</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#ff7d7d</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.forest.html"
+             style="--swatch-bg:#00af4b;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="forest" data-hex="#00af4b" data-index="20"
+             data-rgb="rgb(0, 175, 75)"
+             data-import="import { forest } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">forest</span>
+              <span class="cp-swatch-index">#20</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#00af4b</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.teal.html"
+             style="--swatch-bg:#007d7d;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="teal" data-hex="#007d7d" data-index="21"
+             data-rgb="rgb(0, 125, 125)"
+             data-import="import { teal } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">teal</span>
+              <span class="cp-swatch-index">#21</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#007d7d</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.navy.html"
+             style="--swatch-bg:#004baf;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="navy" data-hex="#004baf" data-index="22"
+             data-rgb="rgb(0, 75, 175)"
+             data-import="import { navy } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">navy</span>
+              <span class="cp-swatch-index">#22</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#004baf</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.indigo.html"
+             style="--swatch-bg:#4b00af;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="indigo" data-hex="#4b00af" data-index="23"
+             data-rgb="rgb(75, 0, 175)"
+             data-import="import { indigo } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">indigo</span>
+              <span class="cp-swatch-index">#23</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#4b00af</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.plum.html"
+             style="--swatch-bg:#7d007d;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="plum" data-hex="#7d007d" data-index="24"
+             data-rgb="rgb(125, 0, 125)"
+             data-import="import { plum } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">plum</span>
+              <span class="cp-swatch-index">#24</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#7d007d</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.maroon.html"
+             style="--swatch-bg:#af004b;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="maroon" data-hex="#af004b" data-index="25"
+             data-rgb="rgb(175, 0, 75)"
+             data-import="import { maroon } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">maroon</span>
+              <span class="cp-swatch-index">#25</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#af004b</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.rust.html"
+             style="--swatch-bg:#af4b00;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="rust" data-hex="#af4b00" data-index="26"
+             data-rgb="rgb(175, 75, 0)"
+             data-import="import { rust } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">rust</span>
+              <span class="cp-swatch-index">#26</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#af4b00</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.olive.html"
+             style="--swatch-bg:#7d7d00;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="olive" data-hex="#7d7d00" data-index="27"
+             data-rgb="rgb(125, 125, 0)"
+             data-import="import { olive } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">olive</span>
+              <span class="cp-swatch-index">#27</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#7d7d00</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.chartreuse.html"
+             style="--swatch-bg:#4baf00;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="chartreuse" data-hex="#4baf00" data-index="28"
+             data-rgb="rgb(75, 175, 0)"
+             data-import="import { chartreuse } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">chartreuse</span>
+              <span class="cp-swatch-index">#28</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#4baf00</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.vermillion.html"
+             style="--swatch-bg:#ff4b00;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="vermillion" data-hex="#ff4b00" data-index="29"
+             data-rgb="rgb(255, 75, 0)"
+             data-import="import { vermillion } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">vermillion</span>
+              <span class="cp-swatch-index">#29</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#ff4b00</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="cp-group">
+        <div class="cp-group-header">
+          <h3 class="cp-group-title">Earth tones</h3>
+          <span class="cp-group-desc">10 colors</span>
+        </div>
+        <div class="cp-grid">
+
+          <div class="cp-swatch" data-href="variables/colors.chocolate.html"
+             style="--swatch-bg:#963200;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="chocolate" data-hex="#963200" data-index="30"
+             data-rgb="rgb(150, 50, 0)"
+             data-import="import { chocolate } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">chocolate</span>
+              <span class="cp-swatch-index">#30</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#963200</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.tan.html"
+             style="--swatch-bg:#966400;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="tan" data-hex="#966400" data-index="31"
+             data-rgb="rgb(150, 100, 0)"
+             data-import="import { tan } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">tan</span>
+              <span class="cp-swatch-index">#31</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#966400</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.moss.html"
+             style="--swatch-bg:#649600;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="moss" data-hex="#649600" data-index="32"
+             data-rgb="rgb(100, 150, 0)"
+             data-import="import { moss } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">moss</span>
+              <span class="cp-swatch-index">#32</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#649600</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.jade.html"
+             style="--swatch-bg:#009664;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="jade" data-hex="#009664" data-index="33"
+             data-rgb="rgb(0, 150, 100)"
+             data-import="import { jade } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">jade</span>
+              <span class="cp-swatch-index">#33</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#009664</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.steel.html"
+             style="--swatch-bg:#006496;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="steel" data-hex="#006496" data-index="34"
+             data-rgb="rgb(0, 100, 150)"
+             data-import="import { steel } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">steel</span>
+              <span class="cp-swatch-index">#34</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#006496</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.grape.html"
+             style="--swatch-bg:#640096;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="grape" data-hex="#640096" data-index="35"
+             data-rgb="rgb(100, 0, 150)"
+             data-import="import { grape } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">grape</span>
+              <span class="cp-swatch-index">#35</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#640096</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.berry.html"
+             style="--swatch-bg:#960064;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="berry" data-hex="#960064" data-index="36"
+             data-rgb="rgb(150, 0, 100)"
+             data-import="import { berry } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">berry</span>
+              <span class="cp-swatch-index">#36</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#960064</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.crimson.html"
+             style="--swatch-bg:#960000;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="crimson" data-hex="#960000" data-index="37"
+             data-rgb="rgb(150, 0, 0)"
+             data-import="import { crimson } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">crimson</span>
+              <span class="cp-swatch-index">#37</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#960000</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.emerald.html"
+             style="--swatch-bg:#009600;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="emerald" data-hex="#009600" data-index="38"
+             data-rgb="rgb(0, 150, 0)"
+             data-import="import { emerald } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">emerald</span>
+              <span class="cp-swatch-index">#38</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#009600</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.cobalt.html"
+             style="--swatch-bg:#000096;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="cobalt" data-hex="#000096" data-index="39"
+             data-rgb="rgb(0, 0, 150)"
+             data-import="import { cobalt } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">cobalt</span>
+              <span class="cp-swatch-index">#39</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#000096</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="cp-group">
+        <div class="cp-group-header">
+          <h3 class="cp-group-title">Pastel colors</h3>
+          <span class="cp-group-desc">13 colors</span>
+        </div>
+        <div class="cp-grid">
+
+          <div class="cp-swatch" data-href="variables/colors.mint.html"
+             style="--swatch-bg:#7dffaf;--swatch-text:rgba(0,0,0,0.85);--swatch-btn-bg:rgba(0,0,0,0.08);--swatch-btn-border:rgba(0,0,0,0.15)"
+             data-name="mint" data-hex="#7dffaf" data-index="40"
+             data-rgb="rgb(125, 255, 175)"
+             data-import="import { mint } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">mint</span>
+              <span class="cp-swatch-index">#40</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#7dffaf</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.periwinkle.html"
+             style="--swatch-bg:#7d7dff;--swatch-text:rgba(0,0,0,0.85);--swatch-btn-bg:rgba(0,0,0,0.08);--swatch-btn-border:rgba(0,0,0,0.15)"
+             data-name="periwinkle" data-hex="#7d7dff" data-index="41"
+             data-rgb="rgb(125, 125, 255)"
+             data-import="import { periwinkle } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">periwinkle</span>
+              <span class="cp-swatch-index">#41</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#7d7dff</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.cream.html"
+             style="--swatch-bg:#fffa7f;--swatch-text:rgba(0,0,0,0.85);--swatch-btn-bg:rgba(0,0,0,0.08);--swatch-btn-border:rgba(0,0,0,0.15)"
+             data-name="cream" data-hex="#fffa7f" data-index="42"
+             data-rgb="rgb(255, 250, 127)"
+             data-import="import { cream } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">cream</span>
+              <span class="cp-swatch-index">#42</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#fffa7f</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.lavender.html"
+             style="--swatch-bg:#fa7fff;--swatch-text:rgba(0,0,0,0.85);--swatch-btn-bg:rgba(0,0,0,0.08);--swatch-btn-border:rgba(0,0,0,0.15)"
+             data-name="lavender" data-hex="#fa7fff" data-index="43"
+             data-rgb="rgb(250, 127, 255)"
+             data-import="import { lavender } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">lavender</span>
+              <span class="cp-swatch-index">#43</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#fa7fff</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.turquoise.html"
+             style="--swatch-bg:#00ffc0;--swatch-text:rgba(0,0,0,0.85);--swatch-btn-bg:rgba(0,0,0,0.08);--swatch-btn-border:rgba(0,0,0,0.15)"
+             data-name="turquoise" data-hex="#00ffc0" data-index="44"
+             data-rgb="rgb(0, 255, 192)"
+             data-import="import { turquoise } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">turquoise</span>
+              <span class="cp-swatch-index">#44</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#00ffc0</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.espresso.html"
+             style="--swatch-bg:#50320e;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="espresso" data-hex="#50320e" data-index="45"
+             data-rgb="rgb(80, 50, 14)"
+             data-import="import { espresso } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">espresso</span>
+              <span class="cp-swatch-index">#45</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#50320e</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.latte.html"
+             style="--swatch-bg:#cda576;--swatch-text:rgba(0,0,0,0.85);--swatch-btn-bg:rgba(0,0,0,0.08);--swatch-btn-border:rgba(0,0,0,0.15)"
+             data-name="latte" data-hex="#cda576" data-index="46"
+             data-rgb="rgb(205, 165, 118)"
+             data-import="import { latte } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">latte</span>
+              <span class="cp-swatch-index">#46</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#cda576</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.lilac.html"
+             style="--swatch-bg:#b680ff;--swatch-text:rgba(0,0,0,0.85);--swatch-btn-bg:rgba(0,0,0,0.08);--swatch-btn-border:rgba(0,0,0,0.15)"
+             data-name="lilac" data-hex="#b680ff" data-index="47"
+             data-rgb="rgb(182, 128, 255)"
+             data-import="import { lilac } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">lilac</span>
+              <span class="cp-swatch-index">#47</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#b680ff</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.coral.html"
+             style="--swatch-bg:#ff3a3a;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="coral" data-hex="#ff3a3a" data-index="48"
+             data-rgb="rgb(255, 58, 58)"
+             data-import="import { coral } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">coral</span>
+              <span class="cp-swatch-index">#48</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#ff3a3a</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.slate.html"
+             style="--swatch-bg:#4d4d8f;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="slate" data-hex="#4d4d8f" data-index="49"
+             data-rgb="rgb(77, 77, 143)"
+             data-import="import { slate } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">slate</span>
+              <span class="cp-swatch-index">#49</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#4d4d8f</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.midnight.html"
+             style="--swatch-bg:#000a4c;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="midnight" data-hex="#000a4c" data-index="50"
+             data-rgb="rgb(0, 10, 76)"
+             data-import="import { midnight } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">midnight</span>
+              <span class="cp-swatch-index">#50</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#000a4c</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.blush.html"
+             style="--swatch-bg:#fdd4ce;--swatch-text:rgba(0,0,0,0.85);--swatch-btn-bg:rgba(0,0,0,0.08);--swatch-btn-border:rgba(0,0,0,0.15)"
+             data-name="blush" data-hex="#fdd4ce" data-index="51"
+             data-rgb="rgb(253, 212, 206)"
+             data-import="import { blush } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">blush</span>
+              <span class="cp-swatch-index">#51</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#fdd4ce</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.iris.html"
+             style="--swatch-bg:#beb5ff;--swatch-text:rgba(0,0,0,0.85);--swatch-btn-bg:rgba(0,0,0,0.08);--swatch-btn-border:rgba(0,0,0,0.15)"
+             data-name="iris" data-hex="#beb5ff" data-index="52"
+             data-rgb="rgb(190, 181, 255)"
+             data-import="import { iris } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">iris</span>
+              <span class="cp-swatch-index">#52</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#beb5ff</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="cp-group">
+        <div class="cp-group-header">
+          <h3 class="cp-group-title">Deep reds and browns</h3>
+          <span class="cp-group-desc">17 colors</span>
+        </div>
+        <div class="cp-grid">
+
+          <div class="cp-swatch" data-href="variables/colors.blood.html"
+             style="--swatch-bg:#700000;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="blood" data-hex="#700000" data-index="53"
+             data-rgb="rgb(112, 0, 0)"
+             data-import="import { blood } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">blood</span>
+              <span class="cp-swatch-index">#53</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#700000</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.oxblood.html"
+             style="--swatch-bg:#520200;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="oxblood" data-hex="#520200" data-index="54"
+             data-rgb="rgb(82, 2, 0)"
+             data-import="import { oxblood } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">oxblood</span>
+              <span class="cp-swatch-index">#54</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#520200</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.wine.html"
+             style="--swatch-bg:#380106;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="wine" data-hex="#380106" data-index="55"
+             data-rgb="rgb(56, 1, 6)"
+             data-import="import { wine } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">wine</span>
+              <span class="cp-swatch-index">#55</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#380106</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.rosewood.html"
+             style="--swatch-bg:#804f4f;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="rosewood" data-hex="#804f4f" data-index="56"
+             data-rgb="rgb(128, 79, 79)"
+             data-import="import { rosewood } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">rosewood</span>
+              <span class="cp-swatch-index">#56</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#804f4f</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.sienna.html"
+             style="--swatch-bg:#7a3535;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="sienna" data-hex="#7a3535" data-index="57"
+             data-rgb="rgb(122, 53, 53)"
+             data-import="import { sienna } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">sienna</span>
+              <span class="cp-swatch-index">#57</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#7a3535</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.mahogany.html"
+             style="--swatch-bg:#512424;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="mahogany" data-hex="#512424" data-index="58"
+             data-rgb="rgb(81, 36, 36)"
+             data-import="import { mahogany } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">mahogany</span>
+              <span class="cp-swatch-index">#58</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#512424</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.terracotta.html"
+             style="--swatch-bg:#a36246;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="terracotta" data-hex="#a36246" data-index="59"
+             data-rgb="rgb(163, 98, 70)"
+             data-import="import { terracotta } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">terracotta</span>
+              <span class="cp-swatch-index">#59</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#a36246</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.chestnut.html"
+             style="--swatch-bg:#754936;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="chestnut" data-hex="#754936" data-index="60"
+             data-rgb="rgb(117, 73, 54)"
+             data-import="import { chestnut } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">chestnut</span>
+              <span class="cp-swatch-index">#60</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#754936</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.walnut.html"
+             style="--swatch-bg:#563528;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="walnut" data-hex="#563528" data-index="61"
+             data-rgb="rgb(86, 53, 40)"
+             data-import="import { walnut } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">walnut</span>
+              <span class="cp-swatch-index">#61</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#563528</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.peach.html"
+             style="--swatch-bg:#ffb972;--swatch-text:rgba(0,0,0,0.85);--swatch-btn-bg:rgba(0,0,0,0.08);--swatch-btn-border:rgba(0,0,0,0.15)"
+             data-name="peach" data-hex="#ffb972" data-index="62"
+             data-rgb="rgb(255, 185, 114)"
+             data-import="import { peach } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">peach</span>
+              <span class="cp-swatch-index">#62</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#ffb972</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.apricot.html"
+             style="--swatch-bg:#ffa040;--swatch-text:rgba(0,0,0,0.85);--swatch-btn-bg:rgba(0,0,0,0.08);--swatch-btn-border:rgba(0,0,0,0.15)"
+             data-name="apricot" data-hex="#ffa040" data-index="63"
+             data-rgb="rgb(255, 160, 64)"
+             data-import="import { apricot } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">apricot</span>
+              <span class="cp-swatch-index">#63</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#ffa040</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.cedar.html"
+             style="--swatch-bg:#66311e;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="cedar" data-hex="#66311e" data-index="64"
+             data-rgb="rgb(102, 49, 30)"
+             data-import="import { cedar } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">cedar</span>
+              <span class="cp-swatch-index">#64</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#66311e</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.bronze.html"
+             style="--swatch-bg:#5b2700;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="bronze" data-hex="#5b2700" data-index="65"
+             data-rgb="rgb(91, 39, 0)"
+             data-import="import { bronze } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">bronze</span>
+              <span class="cp-swatch-index">#65</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#5b2700</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.sepia.html"
+             style="--swatch-bg:#472000;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="sepia" data-hex="#472000" data-index="66"
+             data-rgb="rgb(71, 32, 0)"
+             data-import="import { sepia } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">sepia</span>
+              <span class="cp-swatch-index">#66</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#472000</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.khaki.html"
+             style="--swatch-bg:#a77b4d;--swatch-text:rgba(0,0,0,0.85);--swatch-btn-bg:rgba(0,0,0,0.08);--swatch-btn-border:rgba(0,0,0,0.15)"
+             data-name="khaki" data-hex="#a77b4d" data-index="67"
+             data-rgb="rgb(167, 123, 77)"
+             data-import="import { khaki } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">khaki</span>
+              <span class="cp-swatch-index">#67</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#a77b4d</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.umber.html"
+             style="--swatch-bg:#6d5339;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="umber" data-hex="#6d5339" data-index="68"
+             data-rgb="rgb(109, 83, 57)"
+             data-import="import { umber } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">umber</span>
+              <span class="cp-swatch-index">#68</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#6d5339</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.coffee.html"
+             style="--swatch-bg:#513e2a;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="coffee" data-hex="#513e2a" data-index="69"
+             data-rgb="rgb(81, 62, 42)"
+             data-import="import { coffee } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">coffee</span>
+              <span class="cp-swatch-index">#69</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#513e2a</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="cp-group">
+        <div class="cp-group-header">
+          <h3 class="cp-group-title">Light pastels</h3>
+          <span class="cp-group-desc">6 colors</span>
+        </div>
+        <div class="cp-grid">
+
+          <div class="cp-swatch" data-href="variables/colors.buttercream.html"
+             style="--swatch-bg:#ffffc0;--swatch-text:rgba(0,0,0,0.85);--swatch-btn-bg:rgba(0,0,0,0.08);--swatch-btn-border:rgba(0,0,0,0.15)"
+             data-name="buttercream" data-hex="#ffffc0" data-index="70"
+             data-rgb="rgb(255, 255, 192)"
+             data-import="import { buttercream } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">buttercream</span>
+              <span class="cp-swatch-index">#70</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#ffffc0</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.champagne.html"
+             style="--swatch-bg:#fde0a0;--swatch-text:rgba(0,0,0,0.85);--swatch-btn-bg:rgba(0,0,0,0.08);--swatch-btn-border:rgba(0,0,0,0.15)"
+             data-name="champagne" data-hex="#fde0a0" data-index="71"
+             data-rgb="rgb(253, 224, 160)"
+             data-import="import { champagne } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">champagne</span>
+              <span class="cp-swatch-index">#71</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#fde0a0</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.honeydew.html"
+             style="--swatch-bg:#c0ffa0;--swatch-text:rgba(0,0,0,0.85);--swatch-btn-bg:rgba(0,0,0,0.08);--swatch-btn-border:rgba(0,0,0,0.15)"
+             data-name="honeydew" data-hex="#c0ffa0" data-index="72"
+             data-rgb="rgb(192, 255, 160)"
+             data-import="import { honeydew } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">honeydew</span>
+              <span class="cp-swatch-index">#72</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#c0ffa0</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.pistachio.html"
+             style="--swatch-bg:#b1ff6d;--swatch-text:rgba(0,0,0,0.85);--swatch-btn-bg:rgba(0,0,0,0.08);--swatch-btn-border:rgba(0,0,0,0.15)"
+             data-name="pistachio" data-hex="#b1ff6d" data-index="73"
+             data-rgb="rgb(177, 255, 109)"
+             data-import="import { pistachio } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">pistachio</span>
+              <span class="cp-swatch-index">#73</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#b1ff6d</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.seafoamLight.html"
+             style="--swatch-bg:#c0ffe0;--swatch-text:rgba(0,0,0,0.85);--swatch-btn-bg:rgba(0,0,0,0.08);--swatch-btn-border:rgba(0,0,0,0.15)"
+             data-name="seafoamLight" data-hex="#c0ffe0" data-index="74"
+             data-rgb="rgb(192, 255, 224)"
+             data-import="import { seafoamLight } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">seafoamLight</span>
+              <span class="cp-swatch-index">#74</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#c0ffe0</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.aquamarine.html"
+             style="--swatch-bg:#94ffe4;--swatch-text:rgba(0,0,0,0.85);--swatch-btn-bg:rgba(0,0,0,0.08);--swatch-btn-border:rgba(0,0,0,0.15)"
+             data-name="aquamarine" data-hex="#94ffe4" data-index="75"
+             data-rgb="rgb(148, 255, 228)"
+             data-import="import { aquamarine } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">aquamarine</span>
+              <span class="cp-swatch-index">#75</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#94ffe4</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="cp-group">
+        <div class="cp-group-header">
+          <h3 class="cp-group-title">Teals and greens</h3>
+          <span class="cp-group-desc">7 colors</span>
+        </div>
+        <div class="cp-grid">
+
+          <div class="cp-swatch" data-href="variables/colors.juniper.html"
+             style="--swatch-bg:#43a18a;--swatch-text:rgba(0,0,0,0.85);--swatch-btn-bg:rgba(0,0,0,0.08);--swatch-btn-border:rgba(0,0,0,0.15)"
+             data-name="juniper" data-hex="#43a18a" data-index="76"
+             data-rgb="rgb(67, 161, 138)"
+             data-import="import { juniper } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">juniper</span>
+              <span class="cp-swatch-index">#76</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#43a18a</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.pine.html"
+             style="--swatch-bg:#316d5f;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="pine" data-hex="#316d5f" data-index="77"
+             data-rgb="rgb(49, 109, 95)"
+             data-import="import { pine } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">pine</span>
+              <span class="cp-swatch-index">#77</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#316d5f</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.spruce.html"
+             style="--swatch-bg:#265449;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="spruce" data-hex="#265449" data-index="78"
+             data-rgb="rgb(38, 84, 73)"
+             data-import="import { spruce } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">spruce</span>
+              <span class="cp-swatch-index">#78</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#265449</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.hunterGreen.html"
+             style="--swatch-bg:#006000;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="hunterGreen" data-hex="#006000" data-index="79"
+             data-rgb="rgb(0, 96, 0)"
+             data-import="import { hunterGreen } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">hunterGreen</span>
+              <span class="cp-swatch-index">#79</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#006000</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.darkGreen.html"
+             style="--swatch-bg:#004000;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="darkGreen" data-hex="#004000" data-index="80"
+             data-rgb="rgb(0, 64, 0)"
+             data-import="import { darkGreen } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">darkGreen</span>
+              <span class="cp-swatch-index">#80</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#004000</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.darkTeal.html"
+             style="--swatch-bg:#006060;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="darkTeal" data-hex="#006060" data-index="81"
+             data-rgb="rgb(0, 96, 96)"
+             data-import="import { darkTeal } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">darkTeal</span>
+              <span class="cp-swatch-index">#81</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#006060</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.deepTeal.html"
+             style="--swatch-bg:#004040;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="deepTeal" data-hex="#004040" data-index="82"
+             data-rgb="rgb(0, 64, 64)"
+             data-import="import { deepTeal } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">deepTeal</span>
+              <span class="cp-swatch-index">#82</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#004040</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="cp-group">
+        <div class="cp-group-header">
+          <h3 class="cp-group-title">Blues</h3>
+          <span class="cp-group-desc">8 colors</span>
+        </div>
+        <div class="cp-grid">
+
+          <div class="cp-swatch" data-href="variables/colors.babyBlue.html"
+             style="--swatch-bg:#a0ffff;--swatch-text:rgba(0,0,0,0.85);--swatch-btn-bg:rgba(0,0,0,0.08);--swatch-btn-border:rgba(0,0,0,0.15)"
+             data-name="babyBlue" data-hex="#a0ffff" data-index="83"
+             data-rgb="rgb(160, 255, 255)"
+             data-import="import { babyBlue } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">babyBlue</span>
+              <span class="cp-swatch-index">#83</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#a0ffff</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.sapphire.html"
+             style="--swatch-bg:#010770;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="sapphire" data-hex="#010770" data-index="84"
+             data-rgb="rgb(1, 7, 112)"
+             data-import="import { sapphire } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">sapphire</span>
+              <span class="cp-swatch-index">#84</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#010770</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.cerulean.html"
+             style="--swatch-bg:#00496d;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="cerulean" data-hex="#00496d" data-index="85"
+             data-rgb="rgb(0, 73, 109)"
+             data-import="import { cerulean } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">cerulean</span>
+              <span class="cp-swatch-index">#85</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#00496d</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.denim.html"
+             style="--swatch-bg:#00324c;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="denim" data-hex="#00324c" data-index="86"
+             data-rgb="rgb(0, 50, 76)"
+             data-import="import { denim } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">denim</span>
+              <span class="cp-swatch-index">#86</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#00324c</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.prussian.html"
+             style="--swatch-bg:#002638;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="prussian" data-hex="#002638" data-index="87"
+             data-rgb="rgb(0, 38, 56)"
+             data-import="import { prussian } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">prussian</span>
+              <span class="cp-swatch-index">#87</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#002638</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.cornflower.html"
+             style="--swatch-bg:#5080ad;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="cornflower" data-hex="#5080ad" data-index="88"
+             data-rgb="rgb(80, 128, 173)"
+             data-import="import { cornflower } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">cornflower</span>
+              <span class="cp-swatch-index">#88</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#5080ad</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.cadet.html"
+             style="--swatch-bg:#335375;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="cadet" data-hex="#335375" data-index="89"
+             data-rgb="rgb(51, 83, 117)"
+             data-import="import { cadet } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">cadet</span>
+              <span class="cp-swatch-index">#89</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#335375</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.oxford.html"
+             style="--swatch-bg:#233c56;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="oxford" data-hex="#233c56" data-index="90"
+             data-rgb="rgb(35, 60, 86)"
+             data-import="import { oxford } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">oxford</span>
+              <span class="cp-swatch-index">#90</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#233c56</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="cp-group">
+        <div class="cp-group-header">
+          <h3 class="cp-group-title">Grays and purples</h3>
+          <span class="cp-group-desc">14 colors</span>
+        </div>
+        <div class="cp-grid">
+
+          <div class="cp-swatch" data-href="variables/colors.silver.html"
+             style="--swatch-bg:#e0e0e0;--swatch-text:rgba(0,0,0,0.85);--swatch-btn-bg:rgba(0,0,0,0.08);--swatch-btn-border:rgba(0,0,0,0.15)"
+             data-name="silver" data-hex="#e0e0e0" data-index="91"
+             data-rgb="rgb(224, 224, 224)"
+             data-import="import { silver } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">silver</span>
+              <span class="cp-swatch-index">#91</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#e0e0e0</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.royalPurple.html"
+             style="--swatch-bg:#3d068c;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="royalPurple" data-hex="#3d068c" data-index="92"
+             data-rgb="rgb(61, 6, 140)"
+             data-import="import { royalPurple } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">royalPurple</span>
+              <span class="cp-swatch-index">#92</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#3d068c</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.eggplant.html"
+             style="--swatch-bg:#370860;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="eggplant" data-hex="#370860" data-index="93"
+             data-rgb="rgb(55, 8, 96)"
+             data-import="import { eggplant } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">eggplant</span>
+              <span class="cp-swatch-index">#93</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#370860</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.charcoal.html"
+             style="--swatch-bg:#404040;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="charcoal" data-hex="#404040" data-index="94"
+             data-rgb="rgb(64, 64, 64)"
+             data-import="import { charcoal } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">charcoal</span>
+              <span class="cp-swatch-index">#94</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#404040</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.amethyst.html"
+             style="--swatch-bg:#6f49a4;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="amethyst" data-hex="#6f49a4" data-index="95"
+             data-rgb="rgb(111, 73, 164)"
+             data-import="import { amethyst } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">amethyst</span>
+              <span class="cp-swatch-index">#95</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#6f49a4</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.wisteria.html"
+             style="--swatch-bg:#54367f;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="wisteria" data-hex="#54367f" data-index="96"
+             data-rgb="rgb(84, 54, 127)"
+             data-import="import { wisteria } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">wisteria</span>
+              <span class="cp-swatch-index">#96</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#54367f</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.dustyPurple.html"
+             style="--swatch-bg:#422a63;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="dustyPurple" data-hex="#422a63" data-index="97"
+             data-rgb="rgb(66, 42, 99)"
+             data-import="import { dustyPurple } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">dustyPurple</span>
+              <span class="cp-swatch-index">#97</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#422a63</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.orchid.html"
+             style="--swatch-bg:#fcb5ff;--swatch-text:rgba(0,0,0,0.85);--swatch-btn-bg:rgba(0,0,0,0.08);--swatch-btn-border:rgba(0,0,0,0.15)"
+             data-name="orchid" data-hex="#fcb5ff" data-index="98"
+             data-rgb="rgb(252, 181, 255)"
+             data-import="import { orchid } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">orchid</span>
+              <span class="cp-swatch-index">#98</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#fcb5ff</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.mauve.html"
+             style="--swatch-bg:#af57af;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="mauve" data-hex="#af57af" data-index="99"
+             data-rgb="rgb(175, 87, 175)"
+             data-import="import { mauve } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">mauve</span>
+              <span class="cp-swatch-index">#99</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#af57af</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.mulberry.html"
+             style="--swatch-bg:#824382;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="mulberry" data-hex="#824382" data-index="100"
+             data-rgb="rgb(130, 67, 130)"
+             data-import="import { mulberry } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">mulberry</span>
+              <span class="cp-swatch-index">#100</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#824382</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.plumDark.html"
+             style="--swatch-bg:#5e315e;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="plumDark" data-hex="#5e315e" data-index="101"
+             data-rgb="rgb(94, 49, 94)"
+             data-import="import { plumDark } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">plumDark</span>
+              <span class="cp-swatch-index">#101</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#5e315e</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.gray.html"
+             style="--swatch-bg:#808080;--swatch-text:rgba(0,0,0,0.85);--swatch-btn-bg:rgba(0,0,0,0.08);--swatch-btn-border:rgba(0,0,0,0.15)"
+             data-name="gray" data-hex="#808080" data-index="102"
+             data-rgb="rgb(128, 128, 128)"
+             data-import="import { gray } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">gray</span>
+              <span class="cp-swatch-index">#102</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#808080</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.magentaDark.html"
+             style="--swatch-bg:#66033e;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="magentaDark" data-hex="#66033e" data-index="103"
+             data-rgb="rgb(102, 3, 62)"
+             data-import="import { magentaDark } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">magentaDark</span>
+              <span class="cp-swatch-index">#103</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#66033e</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.burgundy.html"
+             style="--swatch-bg:#470134;--swatch-text:rgba(255,255,255,0.95);--swatch-btn-bg:rgba(255,255,255,0.1);--swatch-btn-border:rgba(255,255,255,0.2)"
+             data-name="burgundy" data-hex="#470134" data-index="104"
+             data-rgb="rgb(71, 1, 52)"
+             data-import="import { burgundy } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">burgundy</span>
+              <span class="cp-swatch-index">#104</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#470134</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="cp-group">
+        <div class="cp-group-header">
+          <h3 class="cp-group-title">Special/accent colors</h3>
+          <span class="cp-group-desc">2 colors</span>
+        </div>
+        <div class="cp-grid">
+
+          <div class="cp-swatch" data-href="variables/colors.neonGreen.html"
+             style="--swatch-bg:#d2ff32;--swatch-text:rgba(0,0,0,0.85);--swatch-btn-bg:rgba(0,0,0,0.08);--swatch-btn-border:rgba(0,0,0,0.15)"
+             data-name="neonGreen" data-hex="#d2ff32" data-index="105"
+             data-rgb="rgb(210, 255, 50)"
+             data-import="import { neonGreen } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">neonGreen</span>
+              <span class="cp-swatch-index">#105</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#d2ff32</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+          <div class="cp-swatch" data-href="variables/colors.skyLight.html"
+             style="--swatch-bg:#76bdff;--swatch-text:rgba(0,0,0,0.85);--swatch-btn-bg:rgba(0,0,0,0.08);--swatch-btn-border:rgba(0,0,0,0.15)"
+             data-name="skyLight" data-hex="#76bdff" data-index="106"
+             data-rgb="rgb(118, 189, 255)"
+             data-import="import { skyLight } from 'gavatar/colors';">
+            <div class="cp-swatch-top">
+              <span class="cp-swatch-name">skyLight</span>
+              <span class="cp-swatch-index">#106</span>
+            </div>
+            <div class="cp-swatch-bottom">
+              <span class="cp-swatch-hex">#76bdff</span>
+              <div class="cp-swatch-actions">
+                <button type="button" class="cp-copy-btn" data-field="hex" title="Copy hex">HEX</button>
+                <button type="button" class="cp-copy-btn" data-field="rgb" title="Copy RGB">RGB</button>
+                <button type="button" class="cp-copy-btn" data-field="import" title="Copy import">Import</button>
+              </div>
+            </div>
+            <div class="cp-toast">Copied!</div>
+          </div>
+
+        </div>
+      </div>
+  </div>
+</div>
+</div>
+</div>
+
+<footer></footer>
+<div class="overlay"></div>
+
+<script>
+(function() {
+  var palette = document.getElementById('cpPalette');
+  var search = document.getElementById('cpSearch');
+  var stats = document.getElementById('cpStats');
+  var swatches = document.querySelectorAll('.cp-swatch');
+  var groups = document.querySelectorAll('.cp-group');
+
+  // Search filter
+  search.addEventListener('input', function() {
+    var q = this.value.toLowerCase().trim();
+    var visible = 0;
+    swatches.forEach(function(s) {
+      var match = !q
+        || s.dataset.name.toLowerCase().indexOf(q) !== -1
+        || s.dataset.hex.toLowerCase().indexOf(q) !== -1
+        || s.dataset.index === q;
+      s.classList.toggle('cp-hidden', !match);
+      if (match) visible++;
+    });
+    groups.forEach(function(g) {
+      g.classList.toggle('cp-group-hidden', !g.querySelector('.cp-swatch:not(.cp-hidden)'));
+    });
+    stats.textContent = visible + ' color' + (visible !== 1 ? 's' : '');
+  });
+
+  // Copy helper
+  function showToast(swatch, msg) {
+    var toast = swatch.querySelector('.cp-toast');
+    toast.textContent = msg || 'Copied!';
+    toast.classList.add('cp-show');
+    setTimeout(function() { toast.classList.remove('cp-show'); }, 1000);
+  }
+
+  function doCopy(text, swatch) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function() {
+        showToast(swatch);
+      }, function() {
+        fallbackCopy(text, swatch);
+      });
+    } else {
+      fallbackCopy(text, swatch);
+    }
+  }
+
+  function fallbackCopy(text, swatch) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast(swatch);
+    } catch(e) {
+      showToast(swatch, 'Failed');
+    }
+    document.body.removeChild(ta);
+  }
+
+  // Delegated click handler on palette
+  palette.addEventListener('click', function(e) {
+    // If a copy button was clicked, copy and stop
+    var btn = e.target.closest('.cp-copy-btn');
+    if (btn) {
+      e.stopPropagation();
+      var swatch = btn.closest('.cp-swatch');
+      var field = btn.getAttribute('data-field');
+      var text = swatch.dataset[field] || '';
+      doCopy(text, swatch);
+      return;
+    }
+
+    // Otherwise, navigate to the color's API page
+    var swatch = e.target.closest('.cp-swatch');
+    if (swatch && swatch.dataset.href) {
+      window.location.href = swatch.dataset.href;
+    }
+  });
+})();
+</script>
+</body>
+</html>

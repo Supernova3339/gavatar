@@ -1,0 +1,18 @@
+# Gavatar - Geometry Dash Avatar Provider
+
+> Geometry Dash avatar provider - fetch player profiles, render icons, and generate avatars
+
+## Documentation
+- [Batch Rendering](documents/Batch_Rendering.html)
+- [Colors](documents/Colors.html)
+- [Getting Started](documents/Getting_Started.html)
+- [Player Profiles](documents/Player_Profiles.html)
+- [React Integration](documents/React_Integration.html)
+- [Vanilla JavaScript Example](documents/Vanilla_JavaScript_Example.html)
+
+## API
+- [client](modules/client.html): client module
+- [colors](modules/colors.html): colors module
+- [index](modules/index.html): index module
+- [renderer](modules/renderer.html): renderer module
+- [utils](modules/utils.html): utils module
